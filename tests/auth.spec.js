@@ -4,18 +4,12 @@
  */
 
 import { test, expect } from '@playwright/test';
-import {
-  FRONTEND_BASE,
-  generateTestEmail,
-  registerUser,
-  loginUser,
-  clearSession,
-} from './utils';
+import { generateTestEmail, registerUser, loginUser, clearSession } from './utils';
 
 test.describe('Authentication', () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to login page before each test
-    await page.goto(`${FRONTEND_BASE}/login`);
+    await page.goto('/login');
   });
 
   test.describe('User Registration', () => {
@@ -25,7 +19,7 @@ test.describe('Authentication', () => {
       const password = 'TestPassword123';
 
       // Navigate to register page
-      await page.goto(`${FRONTEND_BASE}/register`);
+      await page.goto('/register');
 
       // Fill in registration form
       await page.locator('input[placeholder="Name"]').fill(name);
@@ -36,7 +30,7 @@ test.describe('Authentication', () => {
       await page.locator('button:has-text("Create account")').click();
 
       // Wait for redirect to home page
-      await page.waitForURL(`${FRONTEND_BASE}/`);
+      await page.waitForURL('**/');
 
       // Verify user is logged in by checking header
       await expect(page.locator('header')).toContainText(name);
@@ -51,7 +45,7 @@ test.describe('Authentication', () => {
       await registerUser(context, name, email, password);
 
       // Navigate to register page
-      await page.goto(`${FRONTEND_BASE}/register`);
+      await page.goto('/register');
 
       // Try to register with same email
       await page.locator('input[placeholder="Name"]').fill('Another User');
@@ -63,7 +57,7 @@ test.describe('Authentication', () => {
 
       // Verify error message is displayed
       await expect(page.locator('p[style*="crimson"]')).toBeVisible();
-      await expect(page.locator('p[style*="crimson"]')).toContainText('error');
+      await expect(page.locator('p[style*="crimson"]')).toContainText('Email already registered');
     });
 
     test('should display error for password too short', async ({ page }) => {
@@ -72,7 +66,7 @@ test.describe('Authentication', () => {
       const password = 'short'; // Less than 8 characters
 
       // Navigate to register page
-      await page.goto(`${FRONTEND_BASE}/register`);
+      await page.goto('/register');
 
       // Fill in registration form
       await page.locator('input[placeholder="Name"]').fill(name);
@@ -88,7 +82,7 @@ test.describe('Authentication', () => {
 
     test('should display error for missing fields', async ({ page }) => {
       // Submit form without filling any fields
-      await page.goto(`${FRONTEND_BASE}/register`);
+      await page.goto('/register');
       await page.locator('button:has-text("Create account")').click();
 
       // Verify error message is displayed
@@ -109,7 +103,7 @@ test.describe('Authentication', () => {
       await clearSession(context);
 
       // Navigate to login page
-      await page.goto(`${FRONTEND_BASE}/login`);
+      await page.goto('/login');
 
       // Fill in login form
       await page.locator('input[placeholder="Email"]').fill(email);
@@ -119,7 +113,7 @@ test.describe('Authentication', () => {
       await page.locator('button:has-text("Login")').click();
 
       // Wait for redirect to home page
-      await page.waitForURL(`${FRONTEND_BASE}/`);
+      await page.waitForURL('**/');
 
       // Verify user is logged in
       await expect(page.locator('header')).toContainText(name);
@@ -138,7 +132,7 @@ test.describe('Authentication', () => {
 
       // Verify error message is displayed
       await expect(page.locator('p[style*="crimson"]')).toBeVisible();
-      await expect(page.locator('p[style*="crimson"]')).toContainText('error');
+      await expect(page.locator('p[style*="crimson"]')).toContainText('Invalid email or password');
     });
 
     test('should display error for incorrect password', async ({ page, context }) => {
@@ -153,7 +147,7 @@ test.describe('Authentication', () => {
       await clearSession(context);
 
       // Navigate to login page
-      await page.goto(`${FRONTEND_BASE}/login`);
+      await page.goto('/login');
 
       // Fill in login form with wrong password
       await page.locator('input[placeholder="Email"]').fill(email);
@@ -185,7 +179,7 @@ test.describe('Authentication', () => {
       await registerUser(context, name, email, password);
 
       // Navigate to home page
-      await page.goto(`${FRONTEND_BASE}/`);
+      await page.goto('/');
 
       // Verify user is logged in
       await expect(page.locator('header')).toContainText(name);
@@ -208,13 +202,13 @@ test.describe('Authentication', () => {
       await registerUser(context, name, email, password);
 
       // Navigate to home page
-      await page.goto(`${FRONTEND_BASE}/`);
+      await page.goto('/');
 
       // Click logout button
       await page.locator('button:has-text("Logout")').click();
 
       // Verify redirect to home page
-      await page.waitForURL(`${FRONTEND_BASE}/`);
+      await page.waitForURL('**/');
     });
   });
 
@@ -228,7 +222,7 @@ test.describe('Authentication', () => {
       await registerUser(context, name, email, password);
 
       // Navigate to home page
-      await page.goto(`${FRONTEND_BASE}/`);
+      await page.goto('/');
 
       // Verify user is logged in
       await expect(page.locator('header')).toContainText(name);
@@ -249,7 +243,7 @@ test.describe('Authentication', () => {
       await registerUser(context, name, email, password);
 
       // Navigate to home page
-      await page.goto(`${FRONTEND_BASE}/`);
+      await page.goto('/');
 
       // Verify user name is displayed
       const userName = await page.locator('header span').first().textContent();

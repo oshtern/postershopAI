@@ -2,8 +2,10 @@
  * Test utilities and helper functions for PosterShop e2e tests
  */
 
-const API_BASE = 'http://localhost:4000';
-const FRONTEND_BASE = 'http://localhost:5173';
+// Base URL for the app under test. This can be overridden via env (e.g. BASE_URL=http://localhost:4000)
+const BASE_URL = process.env.BASE_URL || 'http://localhost:4000';
+const API_BASE = process.env.API_BASE || BASE_URL;
+const FRONTEND_BASE = process.env.FRONTEND_BASE || BASE_URL;
 
 /**
  * Generate a unique email for test users
@@ -67,7 +69,7 @@ async function loginUser(context, email, password) {
  * @param {number} timeout - Timeout in milliseconds
  */
 async function waitForProductsToLoad(page, timeout = 5000) {
-  await page.waitForSelector('.grid > div', { timeout });
+  await page.waitForSelector('.grid', { timeout, state: 'visible' });
 }
 
 /**
@@ -103,7 +105,8 @@ async function addProductToCart(page, quantity = 1) {
  * @param {object} page - Playwright page object
  */
 async function goToHome(page) {
-  await page.goto(`${FRONTEND_BASE}/`);
+  // Use relative URLs; base URL is configured via playwright.config.js
+  await page.goto('/');
   await waitForProductsToLoad(page);
 }
 
@@ -115,7 +118,7 @@ async function goToHome(page) {
 async function searchProducts(page, query) {
   await page.locator('input[placeholder="Search posters..."]').fill(query);
   await page.waitForTimeout(500); // Wait for search to trigger
-  await waitForProductsToLoad(page);
+  // await waitForProductsToLoad(page); // Removed to avoid timeout on no results
 }
 
 /**
@@ -175,6 +178,7 @@ async function clearSession(context) {
 }
 
 module.exports = {
+  BASE_URL,
   API_BASE,
   FRONTEND_BASE,
   generateTestEmail,

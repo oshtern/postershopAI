@@ -1,7 +1,7 @@
 const config = {
     email: process.env.USER_EMAIL || "testproject@tutamail.com",
     password: process.env.USER_PASSWORD || "TestP20dec#",
-    url: "http://localhost:5173/login",
+    url: "http://localhost:4000/login",
 
     // staticData: {
     //     taskDescription: "This is a new task",

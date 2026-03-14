@@ -38,7 +38,7 @@ test.describe('Checkout and Payment', () => {
 
     test('should display message when not logged in', async ({ page }) => {
       // Navigate to checkout page without logging in
-      await page.goto(`${FRONTEND_BASE}/checkout`);
+      await page.goto('/checkout');
 
       // Verify login message is displayed
       await expect(page.locator('text="Log in to buy posters"')).toBeVisible();

@@ -13,6 +13,7 @@ import session from 'express-session';
 import { Pool } from 'pg';
 import bcrypt from 'bcryptjs';
 import swaggerUi from 'swagger-ui-express';
+import path from 'path';
 import swaggerDocument from './swagger';
 import type { SessionUser } from './types';
 
@@ -61,6 +62,8 @@ app.use(
     },
   }),
 );
+app.use(express.static(path.join(process.cwd(), '../frontend/dist')));
+
 app.get('/swagger.json', (_, res) => res.json(swaggerDocument));
 
 /** Helper: place a minimal user object into the session */

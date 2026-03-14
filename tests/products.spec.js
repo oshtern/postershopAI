@@ -84,6 +84,7 @@ test.describe('Product Browsing', () => {
     test('should display no results for non-existent product', async ({ page }) => {
       // Search for non-existent product
       await searchProducts(page, 'nonexistentproduct12345');
+      await page.waitForTimeout(1000); // Wait for search to complete
 
       // Verify no products are displayed
       const products = page.locator('.grid > div');
@@ -120,6 +121,7 @@ test.describe('Product Browsing', () => {
 
       // Search for a product
       await searchProducts(page, 'abstract');
+      await page.waitForTimeout(1000); // Wait for search to complete
 
       // Verify we're back on page 1
       pageText = await page.locator('text=/Page \\d+ of \\d+/').textContent();
@@ -214,7 +216,7 @@ test.describe('Product Browsing', () => {
       await clickFirstProduct(page);
 
       // Verify product details page is loaded
-      await expect(page.locator('h2')).toBeVisible();
+      await expect(page.locator('h1, h2')).toBeVisible();
 
       // Verify product information is displayed
       await expect(page.locator('img')).toBeVisible();
@@ -226,7 +228,7 @@ test.describe('Product Browsing', () => {
       await clickFirstProduct(page);
 
       // Verify title is displayed
-      const title = await page.locator('h2').textContent();
+      const title = await page.locator('h1, h2').first().textContent();
       expect(title).toBeTruthy();
 
       // Verify description is displayed
@@ -239,7 +241,7 @@ test.describe('Product Browsing', () => {
       await clickFirstProduct(page);
 
       // Verify price is displayed
-      const price = await page.locator('text=/\\$\\d+\\.\\d{2}/').textContent();
+      const price = await page.locator('text=/\\$\\d+\\.\\d{2}/').first().textContent();
       expect(price).toMatch(/\$\d+\.\d{2}/);
     });
 
@@ -261,7 +263,7 @@ test.describe('Product Browsing', () => {
       await clickFirstProduct(page);
 
       // Verify reviews section exists
-      await expect(page.locator('h3:has-text("Reviews")')).toBeVisible();
+      await expect(page.locator('h2:has-text("Reviews"), h3:has-text("Reviews")')).toBeVisible();
     });
 
     test('should display star ratings for reviews', async ({ page }) => {

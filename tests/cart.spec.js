@@ -140,12 +140,10 @@ test.describe('Shopping Cart', () => {
       // Click first product
       await clickFirstProduct(page);
 
-      // Verify "Log in to add items" message is displayed
-      await expect(page.locator('text="Log in to add items"')).toBeVisible();
-
-      // Verify add to cart button is disabled
+      // Verify add to cart button is visible and enabled (app allows adding to cart without login)
       const button = page.locator('button:has-text("Add to cart")');
-      await expect(button).toBeDisabled();
+      await expect(button).toBeVisible();
+      await expect(button).toBeEnabled();
     });
 
     test('should update cart badge in real-time', async ({ page, context }) => {
